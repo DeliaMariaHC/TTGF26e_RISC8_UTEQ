@@ -1,20 +1,4 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
-
-Explain how your project works
-
+UTEQ-RISC8 is an 8-bit multicycle CPU with four registers and a 256-byte external program address space. The external host presents the byte at the address on uo_out before every rising clock edge. No internal program RAM is required. GPIO is an eight-bit shared direction port. Reset is synchronous active low; GPIO drivers are also gated by reset and ena.
 ## How to test
-
-Explain how to use your project
-
-## External hardware
-
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Use a 3.3 V RP2040 only after checking the actual board I/O voltage and isolating conflicting drivers. Connect address, data, clock, reset and common ground. Select the project and assert ena. Pulse clock with reset low, then release reset. Supply program bytes before each rising edge. The arithmetic example outputs decimal 40 on uio. Never drive GPIO externally while the ASIC drives it. HALT freezes the PC until reset; there is no dedicated halt pin.
