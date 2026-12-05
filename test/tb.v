@@ -1,6 +1,21 @@
 
 `timescale 1ns/1ps
 
+// ============================================================
+// Project: UTEQ-RISC8
+// Version: 1.0
+// Technology: GF180MCU - Tiny Tapeout TTGF26e
+// File: tb.v
+// Description: RTL and Gate Level Simulation Testbench
+//
+// Developed by:
+//   Delia Hurtado
+//   Ruben Velazquez
+//
+// Universidad Tecnológica de Querétaro (UTEQ)
+// Mexico, 2026
+// ============================================================
+
 module tb;
 
     reg clk = 0;
@@ -14,16 +29,24 @@ module tb;
     wire [7:0] uio_out;
     wire [7:0] uio_oe;
 
+    // Power supply nets for gate-level simulation
+`ifdef GL_TEST
+    supply1 VPWR;
+    supply0 VGND;
+`endif
+
+    // Simulation waveform
     initial begin
         $dumpfile("tb.fst");
         $dumpvars(0, tb);
     end
 
+    // Device under test
     tt_um_uteq_risc8 dut (
 
 `ifdef GL_TEST
-        .VPWR(1'b1),
-        .VGND(1'b0),
+        .VPWR(VPWR),
+        .VGND(VGND),
 `endif
 
         .clk(clk),
