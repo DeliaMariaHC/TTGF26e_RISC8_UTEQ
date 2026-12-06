@@ -1,3 +1,11 @@
+
+# Project: UTEQ-RISC8 Programmable Processor
+# Developed by Delia Hurtado and Ruben Velazquez
+# Universidad Tecnológica de Querétaro (UTEQ)
+# Mexico - 2026
+# Technology: GF180MCU - 180 nm
+# Shuttle: Tiny Tapeout GF26e
+
 name: gds
 
 on:
@@ -38,10 +46,11 @@ jobs:
         uses: TinyTapeout/tt-gds-action/gl_test@ttgf26c
 
   viewer:
+    if: github.ref == 'refs/heads/main'
     needs: gds
     runs-on: ubuntu-24.04
     permissions:
-      pages: write      # to deploy to Pages
-      id-token: write   # to verify the deployment originates from an appropriate source
+      pages: write
+      id-token: write
     steps:
       - uses: TinyTapeout/tt-gds-action/viewer@ttgf26c
